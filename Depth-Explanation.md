@@ -1,1 +1,16 @@
-Our depth program is integrated to be able to use a calibrated image that was taken at the very startup of the robot to dismiss static objects such as: a wall, the floor, or the ceiling. This will allow us to be able to strictly see objects such as:  a tote, a bin, or another robot. Then we use the integrated program in the Xbox 360 Kinect to determine distance. This is done by eliminating small anomalies also known as noise in the image. We then smooth the image to be able to soften the colors and lower the resolution. We then create a matrix the same size as the image to be able to save on core space and make calculations faster to produce answers to problems. Calculations to the center of that object are then made to be able to determine the color at the center of the object as well as being able to determine height in a later calculation. Next the actual pixel intensity is identified based of a matrix of depth values. This then checks the color of the object to be able to determine the type of game piece, whether it be a tote or a bin. We then run it through a series of checks to determine various statistics of a game piece, such as the rotation of the robot toward the object.  We then can run an algorithm based on the distance calculated towards various parts of the image to accurately depict the real height of the stacked totes. We then can run the height through a comparison check to be able to determine how many stacks height the totes are, and if there is a green bin on the top.  
+Our depth program is integrated to be able to use a calibrated image that was taken at the very startup of the robot to dismiss static objects such as: the floor, allowing us to be able to strictly see objects such as: a tote, a bin, or another robot. The program utilizes the Xbox 360 Kinect. This program may be adjusted to work for other depth cameras, as well. 
+
+We first process the image by subtracting our calibration image from our current image, leaving only what is new in the environment. Utilizing the OpenCV library, we are able to determine distance to the center of our object. This is done by eliminating small anomalies also known as noise in the image. We then do a color check at the center point of our object with the Kinect's rgb camera. If the pixel is grayish, we declare it as a gray tote and so on.
+
+We then run our object through a series of checks to determine various statistics of a game piece, such as the rotation of the robot toward the object.  We also calculate how tall our object is to determine how many stacks of totes we are looking at, and if there is a green bin on top of a stack of totes. Lastly, we determine the offset the tote is, if it is a tote, to the camera in degrees. 
+
+With all of this information, we fill up a vector of Game_Piece, where game piece is our custom class with the following variables: 
+    float x_rot;
+    float distance;
+    float rotation;
+    int totes_high;
+    //ints, -1 = default, 1 = gray tote, 2 = yellow tote, 3 = bin
+    int piece_type;
+    bool green_bin_top;
+
+with this information, a robot is able to autonomously pick up any game piece and stack it on any other game piece, given the robot has the required abilities. 
