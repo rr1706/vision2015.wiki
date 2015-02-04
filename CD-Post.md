@@ -31,3 +31,4 @@ Steps to get the program working:
 
 The main function near the bottom of the file selects which mode to use. Select color for basic color tracking, or any other function available in the program by changing the line to call a function available. Check tracker.hpp for the classes that contain the various vision tracker programs. You may need to change the thresholding values for your current lighting conditions (your environment or day/night cycle). You can use my program multithresh (https://github.com/rr1706/multithresh) to select proper threshold values (stored in tracker.hpp).
 
+![Example image of a detected target and team logos](https://i.imgur.com/4ZX61yI.png)
